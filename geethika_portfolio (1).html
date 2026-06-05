@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Geethika Sai Sree — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Syne:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0A0A0C;
+  --bg2:       #111115;
+  --bg3:       #18181E;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.13);
+  --text:      #F0EDE8;
+  --muted:     #888480;
+  --accent:    #E8A058;
+  --accent2:   #F0C080;
+  --accent-dim:#2A1E0F;
+  --green:     #4ADE80;
+  --blue:      #60A5FA;
+  --purple:    #A78BFA;
+  --red:       #F87171;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 4rem;
+  background: rgba(10,10,12,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--accent); text-decoration: none; letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding-top: 80px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; right: -100px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,160,88,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-left {
+  display: flex; flex-direction: column;
+  justify-content: center; padding: 6rem 4rem;
+  position: relative;
+}
+.hero-left::after {
+  content: '';
+  position: absolute; right: 0; top: 15%; bottom: 15%;
+  width: 0.5px; background: var(--border);
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.72rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 2rem;
+}
+.hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  line-height: 1.05; font-weight: 700;
+  letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.4rem;
+}
+.hero-name em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: 0.95rem; color: var(--muted);
+  font-weight: 300; margin-bottom: 2rem; letter-spacing: 0.01em;
+}
+.hero-desc {
+  font-size: 1rem; color: var(--muted);
+  max-width: 420px; margin-bottom: 2.5rem; line-height: 1.85;
+}
+.btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0.75rem 1.75rem; font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border-radius: 3px;
+  transition: all 0.25s; cursor: pointer; border: none;
+}
+.btn-primary { background: var(--accent); color: #0A0A0C; }
+.btn-primary:hover { background: var(--accent2); }
+.btn-outline { background: transparent; color: var(--text); border: 0.5px solid var(--border2); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* hero right */
+.hero-right {
+  display: flex; align-items: center; justify-content: center;
+  padding: 6rem 3rem; position: relative;
+}
+.hero-visual { position: relative; width: 320px; height: 400px; }
+.hero-card-main {
+  width: 100%; height: 100%;
+  background: var(--bg3); border: 0.5px solid var(--border2);
+  border-radius: 6px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.avatar-bg {
+  position: absolute; top: 0; left: 0; right: 0; height: 72%;
+  background: linear-gradient(160deg, #1A1820 0%, #2A1E14 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar-initial {
+  font-family: 'Playfair Display', serif;
+  font-size: 7rem; font-weight: 700;
+  color: rgba(232,160,88,0.25); letter-spacing: -0.05em; user-select: none;
+}
+.hero-card-info {
+  position: relative; z-index: 2;
+  padding: 1.5rem; border-top: 0.5px solid var(--border);
+}
+.hero-card-info p { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+.hero-card-info h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text); }
+.floating-chip {
+  position: absolute;
+  background: var(--bg3); border: 0.5px solid var(--border2);
+  border-radius: 40px; padding: 0.5rem 1.1rem;
+  font-size: 0.75rem; font-weight: 500; color: var(--text); white-space: nowrap;
+}
+.chip-1 { top: -16px; right: -44px; border-color: rgba(232,160,88,0.3); }
+.chip-2 { bottom: 70px; right: -54px; }
+.chip-3 { bottom: -16px; left: -36px; border-color: rgba(74,222,128,0.3); }
+
+/* ── SECTION COMMON ── */
+section { padding: 7rem 4rem; }
+.section-label {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.72rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem;
+}
+.section-label::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700;
+  letter-spacing: -0.02em; line-height: 1.1;
+  color: var(--text); margin-bottom: 1rem;
+}
+
+/* ── ABOUT ── */
+.about-sec { background: var(--bg2); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto;
+}
+.about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.9; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.stat-box {
+  border: 0.5px solid var(--border2); border-radius: 4px;
+  padding: 1.4rem; background: var(--bg3); transition: border-color 0.25s;
+}
+.stat-box:hover { border-color: var(--accent); }
+.stat-box-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 0.4rem; }
+.stat-box-label { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+
+/* ── SKILLS ── */
+.skills-sec { background: var(--bg); }
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.2rem; max-width: 1200px; margin: 3rem auto 0;
+}
+.skill-card {
+  border: 0.5px solid var(--border); border-radius: 4px;
+  padding: 1.75rem; background: var(--bg2);
+  transition: border-color 0.25s, background 0.25s;
+  position: relative; overflow: hidden;
+}
+.skill-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: transparent; transition: background 0.25s;
+}
+.skill-card:hover { border-color: var(--border2); background: var(--bg3); }
+.skill-card:hover::before { background: var(--accent); }
+.skill-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.skill-name { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+.skill-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+.skill-bar {
+  margin-top: 1rem; height: 2px;
+  background: var(--border); border-radius: 2px; overflow: hidden;
+}
+.skill-bar-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+
+/* ── PROJECTS ── */
+.projects-sec { background: var(--bg2); }
+.projects-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem; max-width: 1200px; margin: 3rem auto 0;
+}
+.project-card {
+  background: var(--bg3); border: 0.5px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+  display: flex; flex-direction: column;
+}
+.project-card:hover { transform: translateY(-6px); border-color: var(--border2); }
+.project-header {
+  padding: 1.75rem 1.75rem 0; display: flex;
+  align-items: flex-start; justify-content: space-between; gap: 1rem;
+}
+.project-icon {
+  width: 48px; height: 48px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+}
+.pi-orange { background: rgba(232,160,88,0.12); }
+.pi-blue   { background: rgba(96,165,250,0.12); }
+.pi-green  { background: rgba(74,222,128,0.12); }
+.pi-purple { background: rgba(167,139,250,0.12); }
+.pi-red    { background: rgba(248,113,113,0.12); }
+.project-links { display: flex; gap: 8px; }
+.project-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; padding: 5px 10px;
+  border: 0.5px solid var(--border); border-radius: 40px;
+  transition: all 0.2s;
+}
+.project-link:hover { color: var(--accent); border-color: var(--accent); }
+.project-body { padding: 1.25rem 1.75rem 1.75rem; flex: 1; display: flex; flex-direction: column; }
+.project-tag {
+  display: inline-block; font-size: 0.68rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  background: var(--accent-dim); padding: 3px 10px;
+  border-radius: 40px; margin-bottom: 0.75rem;
+}
+.project-title {
+  font-family: 'Playfair Display', serif; font-size: 1.25rem;
+  font-weight: 700; color: var(--text); margin-bottom: 0.6rem;
+}
+.project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.2rem; flex: 1; }
+.project-techs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.tech-pill {
+  font-size: 0.7rem; padding: 4px 10px;
+  border: 0.5px solid var(--border2); border-radius: 40px; color: var(--muted);
+}
+
+/* ── EDUCATION ── */
+.edu-sec { background: var(--bg); }
+.edu-timeline { max-width: 700px; margin: 3rem auto 0; }
+.edu-item {
+  display: grid; grid-template-columns: 110px 1fr;
+  gap: 2rem; padding-bottom: 3rem; position: relative;
+}
+.edu-item:not(:last-child)::after {
+  content: '';
+  position: absolute; left: 110px; top: 8px; bottom: 0;
+  width: 0.5px; background: var(--border); margin-left: -0.25px;
+}
+.edu-year { font-size: 0.78rem; color: var(--muted); padding-top: 3px; text-align: right; }
+.edu-dot {
+  position: absolute; left: 100px; top: 5px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--bg);
+}
+.edu-degree { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
+.edu-school { font-size: 0.88rem; color: var(--accent); margin-bottom: 0.5rem; }
+.edu-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
+
+/* ── CERTIFICATIONS ── */
+.certs-sec { background: var(--bg2); }
+.certs-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem; max-width: 1200px; margin: 3rem auto 0;
+}
+.cert-card {
+  background: var(--bg3); border: 0.5px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.cert-visual {
+  height: 120px; display: flex; align-items: center; justify-content: center;
+  font-size: 2.8rem; position: relative; overflow: hidden;
+}
+.cv-orange { background: linear-gradient(135deg, #2A1E0F, #3A2810); }
+.cv-blue   { background: linear-gradient(135deg, #0F1A2A, #142038); }
+.cv-green  { background: linear-gradient(135deg, #0F2A1A, #143820); }
+.cv-purple { background: linear-gradient(135deg, #1A0F2A, #281438); }
+.cv-amber  { background: linear-gradient(135deg, #2A220F, #3A3010); }
+.cert-shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%);
+}
+.cert-badge {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 40px; font-weight: 600;
+  background: rgba(232,160,88,0.15); color: var(--accent);
+  border: 0.5px solid rgba(232,160,88,0.3);
+}
+.cert-body { padding: 1.1rem 1.25rem 1.25rem; }
+.cert-issuer { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.cert-name { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+
+/* ── CONTACT ── */
+.contact-sec { background: var(--bg); }
+.contact-inner { max-width: 560px; margin: 0 auto; text-align: center; }
+.contact-inner .section-label { justify-content: center; }
+.contact-inner .section-label::before { display: none; }
+.contact-links { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 2.5rem; }
+.contact-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.4rem; background: var(--bg2);
+  border: 0.5px solid var(--border); border-radius: 4px;
+  text-decoration: none; color: var(--text); transition: border-color 0.2s, background 0.2s;
+}
+.contact-link:hover { border-color: var(--accent); background: var(--bg3); }
+.contact-link-left { display: flex; align-items: center; gap: 12px; }
+.contact-link-icon { font-size: 1rem; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.ci-mail   { background: rgba(232,160,88,0.1); }
+.ci-li     { background: rgba(96,165,250,0.1); }
+.ci-git    { background: rgba(167,139,250,0.1); }
+.contact-link-label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.contact-link-val { font-size: 0.88rem; font-weight: 500; }
+.arrow { color: var(--accent); font-size: 1rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg2); color: var(--muted);
+  text-align: center; padding: 1.8rem 4rem;
+  font-size: 0.8rem; letter-spacing: 0.04em;
+  border-top: 0.5px solid var(--border);
+}
+footer span { color: var(--accent); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 6rem 1.5rem 4rem; }
+  .hero-left::after { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  section { padding: 5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GSS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag fade-up">Computer Science Student &amp; Developer</div>
+    <h1 class="hero-name fade-up delay-1">Geethika<br><em>Sai Sree</em></h1>
+    <p class="hero-sub fade-up delay-2">B.Tech CSE · GVP College of Engineering, Vizag</p>
+    <p class="hero-desc fade-up delay-3">
+      Building things at the intersection of design, code, and AI. Passionate about full stack development, agentic systems, and mastering data structures &amp; algorithms.
+    </p>
+    <div class="btn-row fade-up delay-4">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-card-main fade-up delay-2">
+        <div class="avatar-bg">
+          <div class="avatar-initial">G</div>
+        </div>
+        <div class="hero-card-info">
+          <p>Based in</p>
+          <h3>Andhra Pradesh, India</h3>
+        </div>
+      </div>
+      <div class="floating-chip chip-1 fade-up delay-3">✦ Full Stack Dev</div>
+      <div class="floating-chip chip-2 fade-up delay-3">🤖 AI Builder</div>
+      <div class="floating-chip chip-3 fade-up delay-4">⚡ DSA · CSE '25</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-sec">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Turning ideas into<br><em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--accent)">digital realities</em></h2>
+      <p>I'm Geethika Sai Sree, a final-year Computer Science Engineering student at Gayatri Vidya Parishad College of Engineering (Autonomous), Visakhapatnam.</p>
+      <p>My journey started with curiosity about how websites come alive and quickly grew into a passion for building real products — from agentic fraud-detection APIs to interactive browser games. I love bridging design with robust engineering.</p>
+      <p>Currently deepening my DSA skills through competitive programming and exploring the world of AI-powered applications. Every project is a chance to learn something new.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-box-num">11</div>
+        <div class="stat-box-label">GitHub Repos</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-num">5+</div>
+        <div class="stat-box-label">Certifications</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-num">DSA</div>
+        <div class="stat-box-label">Current Focus</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-num">2025</div>
+        <div class="stat-box-label">Graduating Batch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-sec">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label">What I Know</div>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">HTML5</div>
+        <div class="skill-desc">Semantic markup, accessibility best practices, and modern HTML structures.</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">CSS3</div>
+        <div class="skill-desc">Responsive layouts, Flexbox, Grid, animations, and polished UI styling.</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-desc">Core JS fundamentals, DOM manipulation, async patterns, and interactive logic.</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-desc">Backend APIs, scripting, and AI/ML tooling — used in the agentic honey-api project.</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧩</div>
+        <div class="skill-name">DSA</div>
+        <div class="skill-desc">Data structures, algorithms, and problem solving via LeetCode contests and daily practice.</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">AI &amp; Agentic Systems</div>
+        <div class="skill-desc">Building AI-powered tools and agentic APIs; hands-on workshop training in modern AI tooling.</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:68%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Full Stack Dev</div>
+        <div class="skill-desc">End-to-end application development from UI to server-side logic, REST APIs, and deployment.</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🛡️</div>
+        <div class="skill-name">Security &amp; APIs</div>
+        <div class="skill-desc">Fraud detection systems, honeypot APIs, and secure backend architecture design.</div>
+        <div class="skill-bar"><div class="skill-bar-fill" style="width:60%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-sec">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label">GitHub Projects</div>
+    <h2 class="section-title">Featured Work</h2>
+    <div class="projects-grid">
+
+      <!-- honey-api -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon pi-orange">🍯</div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/geethikasai234-droid/honey-api" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Security · Python</span>
+          <h3 class="project-title">Honey API</h3>
+          <p class="project-desc">Agentic Honeypot API for fraud detection. A Python-based backend service that acts as a decoy to lure and detect malicious actors, logging suspicious activity for analysis.</p>
+          <div class="project-techs">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Flask</span>
+            <span class="tech-pill">REST API</span>
+            <span class="tech-pill">Render</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- honeypot-api -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon pi-red">🕸️</div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/geethikasai234-droid/honeypot-api" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Security · JavaScript</span>
+          <h3 class="project-title">Honeypot API</h3>
+          <p class="project-desc">A JavaScript implementation of a honeypot API service. Complements the Python version with a Node.js backend, providing an alternative stack for deceptive fraud-detection endpoints.</p>
+          <div class="project-techs">
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Express</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ai-resume-analyser -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon pi-blue">📄</div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/geethikasai234-droid/ai-resume-analyser" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">AI · In Progress</span>
+          <h3 class="project-title">AI Resume Analyser</h3>
+          <p class="project-desc">An AI-powered resume analysis tool currently in development. Aims to parse resumes, extract key insights, and provide actionable feedback using modern language models.</p>
+          <div class="project-techs">
+            <span class="tech-pill">AI/LLM</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">NLP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- rockpaperscissors -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon pi-green">✂️</div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/geethikasai234-droid/rockpaperscissors" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Game · Frontend</span>
+          <h3 class="project-title">Rock Paper Scissors</h3>
+          <p class="project-desc">A browser-based Rock Paper Scissors game with clean UI and smooth game logic. Built with vanilla HTML, CSS, and JavaScript — a great showcase of DOM interaction and game state management.</p>
+          <div class="project-techs">
+            <span class="tech-pill">HTML</span>
+            <span class="tech-pill">CSS</span>
+            <span class="tech-pill">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- mywebsite_creation -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon pi-purple">🖥️</div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/geethikasai234-droid/mywebsite_creation" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Web · CSS</span>
+          <h3 class="project-title">My Website Creation</h3>
+          <p class="project-desc">A personal website project exploring layout, typography, and design principles using CSS. Demonstrates foundational front-end skills and creative styling techniques.</p>
+          <div class="project-techs">
+            <span class="tech-pill">HTML</span>
+            <span class="tech-pill">CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- html_testT -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon pi-orange">🧪</div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/geethikasai234-droid/html_testT" target="_blank">↗ GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="project-tag">Experiment · HTML</span>
+          <h3 class="project-title">HTML Test Lab</h3>
+          <p class="project-desc">An experimental HTML playground used for testing components, layout experiments, and prototyping new ideas before integrating them into larger projects.</p>
+          <div class="project-techs">
+            <span class="tech-pill">HTML</span>
+            <span class="tech-pill">CSS</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="https://github.com/geethikasai234-droid" target="_blank" class="btn btn-outline">View All 11 Repos on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="edu-sec">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label">My Journey</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <div class="edu-year">2025 –<br>Present</div>
+        <div class="edu-dot"></div>
+        <div class="edu-content">
+          <div class="edu-degree">B.Tech — Computer Science Engineering</div>
+          <div class="edu-school">Gayatri Vidya Parishad College of Engineering (Autonomous), Visakhapatnam</div>
+          <div class="edu-desc">Pursuing a rigorous CSE program with focus on software engineering, algorithms, AI, and full stack development. Active in coding contests and internship programs.</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2023 –<br>2025</div>
+        <div class="edu-dot"></div>
+        <div class="edu-content">
+          <div class="edu-degree">Intermediate — MPC</div>
+          <div class="edu-school">Aditya Junior College</div>
+          <div class="edu-desc">Completed intermediate education with a strong analytical foundation in Mathematics, Physics, and Chemistry — the launchpad for engineering.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="certs-sec">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label">Achievements</div>
+    <h2 class="section-title">Certifications &amp; Contests</h2>
+    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0.5rem">Verified achievements across AI, development, and competitive programming.</p>
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <div class="cert-visual cv-orange">
+          <div class="cert-shimmer"></div>
+          🤖
+          <div class="cert-badge">Certificate</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">AI · Workshop</div>
+          <div class="cert-name">Freedom with AI</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-visual cv-blue">
+          <div class="cert-shimmer"></div>
+          🛠️
+          <div class="cert-badge">Certificate</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">AI · Tools</div>
+          <div class="cert-name">AI Tools Workshop</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-visual cv-green">
+          <div class="cert-shimmer"></div>
+          🏅
+          <div class="cert-badge">Contest</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">Competitive Programming</div>
+          <div class="cert-name">LeetCode Contest</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-visual cv-purple">
+          <div class="cert-shimmer"></div>
+          💻
+          <div class="cert-badge">Certificate</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">Development</div>
+          <div class="cert-name">Full Stack Development</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-visual cv-amber">
+          <div class="cert-shimmer"></div>
+          🎓
+          <div class="cert-badge">Internship</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-issuer">Industry Experience</div>
+          <div class="cert-name">Internship Certificate</div>
+        </div>
+      </div>
+
+    </div>
+    <p style="color:var(--muted);font-size:0.8rem;margin-top:1.5rem;text-align:center">
+      View full certificates on 
+      <a href="https://www.linkedin.com/in/geethika-sai-sree-942067378" target="_blank" style="color:var(--accent);text-decoration:none">LinkedIn →</a>
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-sec">
+  <div class="contact-inner">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get in Touch</h2>
+    <p style="color:var(--muted);margin-top:1rem;font-size:0.95rem">Open to collaborations, internship opportunities, and meaningful conversations about tech.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:geethikasai234@gmail.com">
+        <div class="contact-link-left">
+          <div class="contact-link-icon ci-mail">📧</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">geethikasai234@gmail.com</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/geethika-sai-sree-942067378" target="_blank">
+        <div class="contact-link-left">
+          <div class="contact-link-icon ci-li">💼</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">geethika-sai-sree-942067378</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="contact-link" href="https://github.com/geethikasai234-droid" target="_blank">
+        <div class="contact-link-left">
+          <div class="contact-link-icon ci-git">🐙</div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-val">geethikasai234-droid</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Crafted with care · <span>Geethika Sai Sree</span> · 2025
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.skill-card,.project-card,.cert-card,.edu-item,.stat-box').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(22px)';
+  el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
